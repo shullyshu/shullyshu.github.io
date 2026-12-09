@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Shulammite Michael</title>
+    <meta name="description" content="Shulammite Michael: full-stack developer, software engineer and IT instructor." />
+    <link rel="icon" 
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%200%20100%20100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%234a4e33%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22%23f7f7f1%22 font-family=%22Georgia,serif%22%3ESM%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #f7f7f1;
+            --fg: #2f3126;
+            --muted: #5e6152;
+            --line: #b9bba6;
+            --accent: #4a4e33;
+            --on-accent: #f7f7f1;
+            --glow1: #dfe8b8;
+            --glow2: #efe6b8;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #25271e;
+                --fg: #f1f1e8;
+                --muted: #b9bba9;
+                --line: #6a6d57;
+                --accent: #e5e8cf;
+                --on-accent: #25271e;
+                --glow1: #4b5a2a;
+                --glow2: #5a512a;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: max(2rem, env(safe-area-inset-top)) 1.5rem max(2rem, env(safe-area-inset-bottom));
+            background: var(--bg);
+            color: var(--fg);
+            font:
+                1rem/1.6 system-ui,
+                -apple-system,
+                "Segoe UI",
+                sans-serif;
+        }
+
+        body::before {
+            /* soft drifting glow */
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(40rem 30rem at 20% 20%,
+                    var(--glow1),
+                    transparent 70%),
+                radial-gradient(35rem 28rem at 80% 80%,
+                    var(--glow2),
+                    transparent 70%);
+            background-size: 140% 140%;
+            opacity: 0.7;
+            animation: drift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes drift {
+            to {
+                background-position: 30% 20%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before {
+                animation: none;
+            }
+        }
+
+        main {
+            max-width: 34rem;
+        }
+
+        .eyebrow {
+            color: var(--muted);
+            font-size: 0.875rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 0 0 0.75rem;
+        }
+
+        h1 {
+            font:
+                400 clamp(2.5rem, 8vw, 4rem)/1.05 Georgia,
+                "Times New Roman",
+                serif;
+            margin: 0 0 1rem;
+            text-wrap: balance;
+        }
+
+        p.lead {
+            color: var(--muted);
+            font-size: 1.125rem;
+            margin: 0 0 2rem;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0;
+            margin: 0;
+        }
+
+        a.pill {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding: 0 1.25rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--fg);
+            text-decoration: none;
+            transition:
+                transform 0.2s,
+                background-color 0.2s;
+        }
+
+        a.pill:hover {
+            transform: translateY(-2px);
+            background: color-mix(in srgb, var(--fg) 8%, transparent);
+        }
+
+        a.primary {
+            background: var(--accent);
+            color: var(--on-accent);
+            border-color: var(--accent);
+        }
+
+        a.primary:hover {
+            background: var(--accent);
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--fg);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p class="eyebrow">
+            Full-stack developer · Software engineer · IT instructor
+        </p>
+        <h1>Shulammite Michael</h1>
+        <p class="lead">
+            I build and teach software. Welcome to my corner of the
+            internet.
+        </p>
+        <nav aria-label="Links">
+            <ul>
+                <li>
+                    <a class="pill primary" href="https://shulammitemichael.com/">View my portfolio</a>
+                </li>
+                <li>
+                    <a class="pill" href="https://github.com/shullyshu">GitHub</a>
+                </li>
+                <li>
+                    <a class="pill" href="https://www.linkedin.com/in/shulammite-michael-b61663159/">LinkedIn</a>
+                </li>
+                <li>
+                    <a class="pill" href="mailto:shulammitemichael@gmail.com">Email</a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+</body>
+</html>
